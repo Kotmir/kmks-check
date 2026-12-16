@@ -1,0 +1,14 @@
+{
+  "rules": [
+    {
+      "id": "my-example-rule",
+      "name": "My example rule",
+      "risk": "MEDIUM",
+      "targets": ["filename", "entry"],
+      "mode": "regex",
+      "patterns": ["my[-_ ]?suspicious[-_ ]?mod"],
+      "desc": {"ru": "Моё правило", "en": "My rule"},
+      "enabled": true
+    }
+  ]
+}
