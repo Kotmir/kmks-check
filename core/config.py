@@ -55,10 +55,13 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "custom_detections": [],
     "whitelist": DEFAULT_WHITELIST,
     "disabled_rules": [],
+<<<<<<< HEAD
     "webhook_enabled": True,
     "webhook_url": "",          # optional override; default comes from env / config / webhook.local.json
     "webhook_lang": "ru",
     "webhook_notice_ack": False,
+=======
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
 }
 
 
@@ -76,9 +79,12 @@ class Settings:
                     self.data.update(stored)
         except (OSError, ValueError):
             pass  # corrupted settings -> defaults
+<<<<<<< HEAD
         from . import custom_detects          # migrate older configs (ids / enabled flags / duplicates)
         self.data["custom_detections"] = custom_detects.normalize_all(self.data.get("custom_detections", []))
         self.data["whitelist"] = custom_detects.normalize_whitelist(self.data.get("whitelist", []))
+=======
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
 
     def save(self) -> None:
         try:

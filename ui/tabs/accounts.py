@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from PySide6.QtGui import QColor
+<<<<<<< HEAD
 from PySide6.QtWidgets import (QAbstractItemView, QApplication, QFrame, QHBoxLayout, QHeaderView, QLabel, QMessageBox,
                                QTableWidget, QTableWidgetItem, QTextEdit, QVBoxLayout, QWidget)
 from PySide6.QtCore import Signal
@@ -11,6 +12,16 @@ from core.models import Account, AccountSource, ScanResult
 from core.utils import open_folder
 from .. import theme
 from ..widgets import QPushButton
+=======
+from PySide6.QtWidgets import (QAbstractItemView, QApplication, QHBoxLayout, QHeaderView, QLabel, QPushButton,
+                               QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget)
+
+from core import history
+from core.i18n import i18n, tr
+from core.models import Account, ScanResult
+from core.utils import open_folder
+from .. import theme
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
 
 
 def _table(cols: int) -> QTableWidget:
@@ -20,12 +31,17 @@ def _table(cols: int) -> QTableWidget:
     t.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
     t.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
     t.verticalHeader().setVisible(False)
+<<<<<<< HEAD
     t.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
     t.horizontalHeader().setStretchLastSection(True)
+=======
+    t.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
     return t
 
 
 class AccountsTab(QWidget):
+<<<<<<< HEAD
     message = Signal(str)          # "!text" = warning toast
     history_changed = Signal()
 
@@ -38,6 +54,13 @@ class AccountsTab(QWidget):
         lay = QVBoxLayout(self)
         lay.setContentsMargins(14, 14, 14, 14)
         lay.setSpacing(8)
+=======
+    def __init__(self) -> None:
+        super().__init__()
+        self.accounts: list[Account] = []
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(14, 14, 14, 14)
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
 
         self.t1 = QLabel()
         self.t1.setObjectName("section")
@@ -46,6 +69,7 @@ class AccountsTab(QWidget):
         self.privacy.setObjectName("muted")
         self.privacy.setWordWrap(True)
         lay.addWidget(self.privacy)
+<<<<<<< HEAD
 
         self.table = _table(5)
         lay.addWidget(self.table, 3)
@@ -63,6 +87,11 @@ class AccountsTab(QWidget):
         el.addWidget(self.empty_hint)
         lay.addWidget(self.empty)
 
+=======
+        self.table = _table(5)
+        lay.addWidget(self.table, 3)
+
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
         row = QHBoxLayout()
         self.b_uuid, self.b_nick, self.b_open = QPushButton(), QPushButton(), QPushButton()
         for b in (self.b_uuid, self.b_nick, self.b_open):
@@ -70,6 +99,7 @@ class AccountsTab(QWidget):
         row.addStretch(1)
         lay.addLayout(row)
 
+<<<<<<< HEAD
         self.t_src = QLabel()
         self.t_src.setObjectName("section")
         lay.addWidget(self.t_src)
@@ -97,12 +127,28 @@ class AccountsTab(QWidget):
 
         self.b_uuid.clicked.connect(self._copy_uuid)
         self.b_nick.clicked.connect(self._copy_nick)
+=======
+        self.t2 = QLabel()
+        self.t2.setObjectName("section")
+        lay.addWidget(self.t2)
+        self.hist = _table(5)
+        lay.addWidget(self.hist, 2)
+        row2 = QHBoxLayout()
+        self.b_clear = QPushButton()
+        row2.addWidget(self.b_clear)
+        row2.addStretch(1)
+        lay.addLayout(row2)
+
+        self.b_uuid.clicked.connect(lambda: self._copy("uuid"))
+        self.b_nick.clicked.connect(lambda: self._copy("name"))
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
         self.b_open.clicked.connect(self._open)
         self.b_clear.clicked.connect(self._clear_history)
         self.retranslate()
 
     def set_result(self, res: ScanResult | None) -> None:
         self.accounts = list(res.accounts) if res else []
+<<<<<<< HEAD
         self.sources = list(res.account_sources) if res else []
         self.scanned = res is not None
         self.refresh()
@@ -171,10 +217,37 @@ class AccountsTab(QWidget):
         self.table.setRowCount(len(self.accounts))
         for i, a in enumerate(self.accounts):
             for j, v in enumerate((a.launcher, a.name, a.uuid or "—", tr(f"acc.kind.{a.kind}"), a.path)):
+=======
+        self.refresh()
+
+    def _current(self) -> Account | None:
+        r = self.table.currentRow()
+        return self.accounts[r] if 0 <= r < len(self.accounts) else None
+
+    def _copy(self, attr: str) -> None:
+        a = self._current()
+        if a:
+            QApplication.clipboard().setText(getattr(a, attr))
+
+    def _open(self) -> None:
+        a = self._current()
+        if a:
+            open_folder(a.path)
+
+    def _clear_history(self) -> None:
+        history.clear()
+        self.refresh()
+
+    def refresh(self) -> None:
+        self.table.setRowCount(len(self.accounts))
+        for i, a in enumerate(self.accounts):
+            for j, v in enumerate((a.launcher, a.name, a.uuid, tr(f"acc.kind.{a.kind}"), a.path)):
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
                 it = QTableWidgetItem(v)
                 if j == 3 and a.kind == "offline":
                     it.setForeground(QColor("#FFD60A"))
                 self.table.setItem(i, j, it)
+<<<<<<< HEAD
         self.table.setColumnWidth(0, 130)
         self.table.setColumnWidth(1, 150)
         self.table.setColumnWidth(2, 290)
@@ -191,39 +264,60 @@ class AccountsTab(QWidget):
         self.hist.setVisible(bool(items))
         self.hist_empty.setVisible(not items)
         self.b_clear.setEnabled(bool(items))
+=======
+        items = list(reversed(history.load()))
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
         self.hist.setRowCount(len(items))
         for i, h in enumerate(items):
             c = h.get("counts", {})
             v = h.get("verdict", "clean")
+<<<<<<< HEAD
             vi = QTableWidgetItem(tr(f"verdict.{v}") if v in ("clean", "warning", "detected") else v)
             vi.setForeground(QColor(theme.VERDICT_COLORS.get(v, theme.TEXT)))
             target = h.get("target", "") if h.get("profile") == "custom" else ""
             vals = [i18n.format_dt(h.get("ts")), tr(f"profile.{h.get('profile', 'quick')}") + (f"  {target}" if target else "")]
+=======
+            vi = QTableWidgetItem(tr(f"verdict.{v}"))
+            vi.setForeground(QColor(theme.VERDICT_COLORS.get(v, theme.TEXT)))
+            vals = [i18n.format_dt(h.get("ts")), tr(f"profile.{h.get('profile', 'quick')}")]
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
             for j, v_ in enumerate(vals):
                 self.hist.setItem(i, j, QTableWidgetItem(v_))
             self.hist.setItem(i, 2, vi)
             self.hist.setItem(i, 3, QTableWidgetItem(
                 f"{c.get('HIGH', 0)}/{c.get('MEDIUM', 0)}/{c.get('LOW', 0)}/{c.get('INFO', 0)}"))
             self.hist.setItem(i, 4, QTableWidgetItem(str(h.get("files", 0))))
+<<<<<<< HEAD
             self.hist.setItem(i, 5, QTableWidgetItem(f"{h.get('duration', 0)} s"))
         self.hist.setColumnWidth(0, 190)
         self.hist.setColumnWidth(1, 220)
         self.hist.setColumnWidth(2, 140)
         self.hist.setColumnWidth(3, 130)
         self.hist_path.setText(tr("acc.history_path", p=str(history.path())))
+=======
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
 
     def retranslate(self) -> None:
         self.t1.setText(tr("acc.profiles_title"))
         self.t2.setText(tr("acc.history_title"))
+<<<<<<< HEAD
         self.t_src.setText(tr("acc.sources_title"))
         self.privacy.setText(tr("acc.privacy"))
         self.hist_empty.setText(tr("acc.history_empty"))
+=======
+        self.privacy.setText(tr("acc.privacy"))
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
         self.b_uuid.setText(tr("acc.btn.copy_uuid"))
         self.b_nick.setText(tr("acc.btn.copy_nick"))
         self.b_open.setText(tr("btn.open_folder"))
         self.b_clear.setText(tr("acc.btn.clear_history"))
         self.table.setHorizontalHeaderLabels([tr("acc.col.launcher"), tr("acc.col.nick"), tr("acc.col.uuid"),
                                               tr("acc.col.type"), tr("acc.col.path")])
+<<<<<<< HEAD
         self.hist.setHorizontalHeaderLabels([tr("acc.hist.time"), tr("acc.hist.target"), tr("acc.hist.verdict"),
                                              tr("acc.hist.counts"), tr("acc.hist.files"), tr("acc.hist.duration")])
+=======
+        self.hist.setHorizontalHeaderLabels([tr("acc.hist.time"), tr("acc.hist.profile"), tr("acc.hist.verdict"),
+                                             tr("acc.hist.counts"), tr("acc.hist.files")])
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
         self.refresh()

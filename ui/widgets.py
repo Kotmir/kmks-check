@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """Reusable widgets: smooth buttons, animated progress/counters, verdict banner, finding cards, toast."""
 from __future__ import annotations
 
@@ -5,18 +6,29 @@ from PySide6.QtCore import (QEasingCurve, QPropertyAnimation, QRectF, QSize, Qt,
 from PySide6.QtGui import QColor, QFontMetrics, QPainter, QPen
 from PySide6.QtWidgets import (QFrame, QGraphicsOpacityEffect, QHBoxLayout, QLabel, QProgressBar,
                                QPushButton as _QPushButton, QVBoxLayout, QWidget)
+=======
+"""Reusable widgets: risk badges, counters, verdict banner, finding cards."""
+from __future__ import annotations
+
+from PySide6.QtCore import Qt, Signal
+from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QVBoxLayout, QWidget
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
 
 from core.i18n import i18n, tr
 from core.models import Finding
 from . import theme
 
 
+<<<<<<< HEAD
 # ------------------------------------------------------------------ helpers
+=======
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
 def style_polish(w: QWidget) -> None:
     w.style().unpolish(w)
     w.style().polish(w)
 
 
+<<<<<<< HEAD
 def mix(a: QColor, b: QColor, t: float) -> QColor:
     t = max(0.0, min(1.0, t))
     return QColor(int(a.red() + (b.red() - a.red()) * t), int(a.green() + (b.green() - a.green()) * t),
@@ -179,13 +191,29 @@ class AnimatedProgress(QProgressBar):
         self._anim.setStartValue(int(self.value()))
         self._anim.setEndValue(int(target))
         self._anim.start()
+=======
+def make_badge(text: str, color: str, dark_text: bool = True) -> QLabel:
+    lb = QLabel(text)
+    fg = "#050a06" if dark_text else theme.TEXT
+    lb.setStyleSheet(
+        f"background:{color}; color:{fg}; border-radius:6px; padding:2px 9px; font-weight:700; font-size:11px;")
+    lb.setAlignment(Qt.AlignmentFlag.AlignCenter)
+    return lb
+
+
+def risk_badge(risk: str) -> QLabel:
+    return make_badge(risk, theme.RISK_COLORS.get(risk, theme.MUTED))
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
 
 
 class CounterBadge(QFrame):
     def __init__(self, risk: str) -> None:
         super().__init__()
         self.risk = risk
+<<<<<<< HEAD
         self._shown = 0
+=======
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
         self.setObjectName("panel")
         color = theme.RISK_COLORS[risk]
         self.setStyleSheet(f"QFrame#panel{{border:1px solid {color}; border-radius:10px;}}")
@@ -200,6 +228,7 @@ class CounterBadge(QFrame):
         self.name.setStyleSheet(f"color:{color}; font-weight:700; font-size:11px; letter-spacing:1px;")
         lay.addWidget(self.num)
         lay.addWidget(self.name)
+<<<<<<< HEAD
         self._anim = QVariantAnimation(self)
         self._anim.setDuration(550)
         self._anim.setEasingCurve(QEasingCurve.Type.OutCubic)
@@ -214,6 +243,11 @@ class CounterBadge(QFrame):
             self._anim.setEndValue(int(n))
             self._anim.start()
         self._shown = n
+=======
+
+    def set_value(self, n: int) -> None:
+        self.num.setText(str(n))
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
 
 
 class VerdictBanner(QFrame):
@@ -229,6 +263,7 @@ class VerdictBanner(QFrame):
         lay.addWidget(self.title)
         lay.addWidget(self.text)
         self.state = "idle"
+<<<<<<< HEAD
         self._color = QColor(theme.MUTED)
         self._anim = QVariantAnimation(self)
         self._anim.setDuration(450)
@@ -261,12 +296,24 @@ class VerdictBanner(QFrame):
             self._anim.start()
             fade_in(self.title, 380)
         self._color = target
+=======
+        self.set_state("idle")
+
+    def set_state(self, state: str) -> None:
+        self.state = state
+        color = theme.VERDICT_COLORS.get(state, theme.MUTED)
+        self.setStyleSheet(f"QFrame#panel{{border:1px solid {color}; border-radius:12px; background:{theme.CARD};}}")
+        self.title.setStyleSheet(f"font-size:30px; font-weight:800; color:{color}; letter-spacing:2px;")
+        theme.glow(self, color, 28) if state != "idle" else self.setGraphicsEffect(None)
+        self.retranslate()
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
 
     def retranslate(self) -> None:
         self.title.setText(tr(f"verdict.{self.state}"))
         self.text.setText(tr(f"verdict.{self.state}.text"))
 
 
+<<<<<<< HEAD
 # ------------------------------------------------------------------ finding card
 def _esc(s: str) -> str:
     return (s or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
@@ -283,6 +330,8 @@ def risk_badge(risk: str) -> QLabel:
     return make_badge(risk, theme.RISK_COLORS.get(risk, theme.MUTED))
 
 
+=======
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
 class FindingCard(QFrame):
     clicked = Signal(object)
 
@@ -306,12 +355,15 @@ class FindingCard(QFrame):
         val.setObjectName("monoBadge")
         val.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         top.addWidget(val)
+<<<<<<< HEAD
         if finding.count > 1:
             top.addWidget(make_badge(tr("overview.count", n=finding.count), theme.BORDER))
         if finding.context:
             ctx = QLabel(tr(f"jarctx.{finding.context}"))
             ctx.setObjectName("muted")
             top.addWidget(ctx)
+=======
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
         top.addStretch(1)
         src = QLabel(finding.source)
         src.setObjectName("muted")
@@ -333,6 +385,7 @@ class FindingCard(QFrame):
         why.setTextFormat(Qt.TextFormat.RichText)
         why.setWordWrap(True)
         lay.addWidget(why)
+<<<<<<< HEAD
         if finding.samples:
             more = finding.count - len(finding.samples)
             txt = f"{tr('overview.samples')}: " + ", ".join(finding.samples[:5])
@@ -342,6 +395,8 @@ class FindingCard(QFrame):
             smp.setObjectName("path")
             smp.setWordWrap(True)
             lay.addWidget(smp)
+=======
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
         if finding.sha256:
             h = QLabel(f"SHA-256: {finding.sha256}")
             h.setObjectName("path")
@@ -352,11 +407,16 @@ class FindingCard(QFrame):
         self.setProperty("selected", on)
         style_polish(self)
 
+<<<<<<< HEAD
     def mousePressEvent(self, ev) -> None:  # noqa: N802
+=======
+    def mousePressEvent(self, ev) -> None:  # noqa: N802 (Qt API)
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
         self.clicked.emit(self)
         super().mousePressEvent(ev)
 
 
+<<<<<<< HEAD
 # ------------------------------------------------------------------ toast
 class Toast(QLabel):
     """Non-blocking notification pinned to the bottom centre of its parent window."""
@@ -413,3 +473,7 @@ class Toast(QLabel):
     def _after(self) -> None:
         if self._hiding:
             self.setVisible(False)
+=======
+def _esc(s: str) -> str:
+    return (s or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25

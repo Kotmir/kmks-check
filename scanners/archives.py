@@ -6,8 +6,12 @@ import zipfile
 from pathlib import Path
 
 from .base import ScanContext
+<<<<<<< HEAD
 from core import jar_analyzer
 from .minecraft import check_file, emit_module_report, inspect_jar
+=======
+from .minecraft import check_file, inspect_jar
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
 from .paths import user_folders
 
 ARCHIVE_EXT = (".zip", ".rar", ".7z", ".mrpack")
@@ -47,6 +51,7 @@ def list_archive(ctx: ScanContext, path: Path) -> list[str]:
 
 
 def scan_archive(ctx: ScanContext, path: Path, label: str, sha: str = "") -> None:
+<<<<<<< HEAD
     """Archive contents are matched by name only and aggregated into one finding per rule per archive."""
     names = [n for n in list_archive(ctx, path) if not n.endswith("/")]
     if not names:
@@ -61,6 +66,16 @@ def scan_archive(ctx: ScanContext, path: Path, label: str, sha: str = "") -> Non
         emit_module_report(ctx, rep, path, label, sha)
     ctx.check_aggregated({"filename": basenames, "entry": norm, "package": dirs}, kind="archive",
                          value=path.name, path=str(path), sha256=sha, source=label, whitelist_texts=wl)
+=======
+    names = list_archive(ctx, path)
+    for n in names:
+        if n.endswith("/"):
+            continue
+        base = Path(n.replace("\\", "/")).name
+        ctx.check("entry", n, kind="archive", value=base, path=f"{path}!{n}", sha256=sha, source=label,
+                  whitelist_texts=(path.name, base))
+        ctx.check("filename", base, kind="archive", value=base, path=f"{path}!{n}", sha256=sha, source=label)
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
 
 
 def scan_folder(ctx: ScanContext, root: Path, label: str, max_depth: int, deep_jars: bool) -> None:

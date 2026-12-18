@@ -5,7 +5,11 @@ from pathlib import Path
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor
+<<<<<<< HEAD
 from PySide6.QtWidgets import (QAbstractItemView, QFileDialog, QHBoxLayout, QHeaderView, QLabel,
+=======
+from PySide6.QtWidgets import (QAbstractItemView, QFileDialog, QHBoxLayout, QHeaderView, QLabel, QPushButton,
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
                                QTableWidget, QTableWidgetItem, QTextEdit, QVBoxLayout, QWidget)
 
 from core.config import Settings, user_rules_dir
@@ -15,6 +19,7 @@ from core.utils import open_folder, sha256_file
 from scanners.base import ScanContext
 from scanners.minecraft import check_file
 from .. import theme
+<<<<<<< HEAD
 from ..widgets import QPushButton
 from PySide6.QtCore import Signal
 
@@ -22,6 +27,11 @@ from PySide6.QtCore import Signal
 class YaraTab(QWidget):
     message = Signal(str)
 
+=======
+
+
+class YaraTab(QWidget):
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
     def __init__(self, settings: Settings) -> None:
         super().__init__()
         self.settings = settings
@@ -72,7 +82,11 @@ class YaraTab(QWidget):
 
         self.table.itemChanged.connect(self._toggled)
         self.b_reload.clicked.connect(self.reload)
+<<<<<<< HEAD
         self.b_folder.clicked.connect(self._folder)
+=======
+        self.b_folder.clicked.connect(lambda: open_folder(str(user_rules_dir())))
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
         self.b_add.clicked.connect(self._add)
         self.b_test.clicked.connect(self._test)
         self.retranslate()
@@ -81,7 +95,10 @@ class YaraTab(QWidget):
         i18n.reload()
         self.ruleset = build_ruleset(self.settings)
         self.refresh()
+<<<<<<< HEAD
         self.message.emit(tr("yara.reloaded", n=len(self.ruleset.rules)))
+=======
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
 
     def refresh(self) -> None:
         from core.rules_engine import HAS_YARA
@@ -120,6 +137,7 @@ class YaraTab(QWidget):
         for r in self.ruleset.rules:
             if r.id == rid:
                 r.enabled = rid not in disabled
+<<<<<<< HEAD
         self.message.emit(tr("yara.toggle_on") if item.checkState() == Qt.CheckState.Checked else tr("yara.toggle_off"))
 
     def _folder(self) -> None:
@@ -127,6 +145,8 @@ class YaraTab(QWidget):
             self.message.emit(tr("yara.folder_opened"))
         else:
             self.message.emit("!" + tr("msg.no_folder"))
+=======
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
 
     def _add(self) -> None:
         paths, _ = QFileDialog.getOpenFileNames(self, tr("yara.btn.add"), "", tr("dlg.rules_filter"))
@@ -143,7 +163,10 @@ class YaraTab(QWidget):
         path, _ = QFileDialog.getOpenFileName(self, tr("dlg.test_file"), "", tr("dlg.any_file"))
         if not path:
             return
+<<<<<<< HEAD
         self.message.emit(tr("util.running"))
+=======
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
         ctx = ScanContext(build_ruleset(self.settings), profile="custom")
         check_file(ctx, Path(path), "test", deep=True)
         lines = [path, tr("yara.test_hash", h=sha256_file(path) or "—"), ""]

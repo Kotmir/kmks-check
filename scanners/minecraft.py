@@ -5,8 +5,11 @@ import os
 import zipfile
 from pathlib import Path
 
+<<<<<<< HEAD
 from core import jar_analyzer
 from core.models import Finding
+=======
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
 from core.utils import sha256_file
 from .base import ScanContext
 from .paths import minecraft_roots
@@ -17,6 +20,7 @@ MAX_META = 256 * 1024
 MAX_ENTRIES = 20000
 
 
+<<<<<<< HEAD
 def emit_module_report(ctx: ScanContext, rep: jar_analyzer.JarReport, path: Path, label: str, sha: str) -> None:
     risk, reason = jar_analyzer.decide_risk(rep)
     if not risk:
@@ -51,12 +55,27 @@ def inspect_jar(ctx: ScanContext, path: Path, label: str, sha: str = "") -> None
             if nested:
                 ctx.check_aggregated({"filename": nested}, kind="jar", value=path.name, path=str(path),
                                      sha256=sha, source=label, whitelist_texts=wl, context=rep.kind)
+=======
+def inspect_jar(ctx: ScanContext, path: Path, label: str, sha: str = "") -> None:
+    """Match rules against entry names and mod-metadata text of a jar/zip. Never extracts to disk."""
+    try:
+        with zipfile.ZipFile(path) as z:
+            infos = z.infolist()[:MAX_ENTRIES]
+            names = [i.filename for i in infos]
+            for n in names:
+                if n.endswith("/"):
+                    continue
+                # only class / resource *names* - cheap and quite telling
+                ctx.check("entry", n, kind="jar", value=Path(n).name, path=str(path), sha256=sha,
+                          source=label, whitelist_texts=(path.name,))
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
             for meta in META_FILES:
                 if meta in names:
                     try:
                         raw = z.read(meta)[:MAX_META].decode("utf-8", "replace")
                     except (KeyError, RuntimeError, OSError, zipfile.BadZipFile):
                         continue
+<<<<<<< HEAD
                     ctx.check("text", raw, kind="jar", value=path.name, path=str(path), sha256=sha,
                               source=label, whitelist_texts=wl)
                     for line in raw.splitlines()[:80]:
@@ -64,6 +83,21 @@ def inspect_jar(ctx: ScanContext, path: Path, label: str, sha: str = "") -> None
                         if '"name"' in low or '"id"' in low or "displayname" in low or "modid" in low:
                             ctx.check("name", line.strip(), kind="jar", value=path.name, path=str(path),
                                       sha256=sha, source=label, whitelist_texts=wl)
+=======
+                    ctx.check("text", raw, kind="jar", value=meta, path=str(path), sha256=sha,
+                              source=label, whitelist_texts=(path.name,))
+                    # mod name/id from metadata -> "name" target
+                    for line in raw.splitlines()[:80]:
+                        low = line.lower()
+                        if '"name"' in low or '"id"' in low or "displayname" in low or "modid" in low:
+                            ctx.check("name", line.strip(), kind="jar", value=meta, path=str(path),
+                                      sha256=sha, source=label, whitelist_texts=(path.name,))
+            # nested jars (jar-in-jar) are only listed by name
+            for n in names:
+                if n.lower().endswith(".jar"):
+                    ctx.check("filename", Path(n).name, kind="jar", value=Path(n).name, path=f"{path}!{n}",
+                              sha256=sha, source=label)
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
     except zipfile.BadZipFile:
         ctx.error(f"Broken archive: {path}")
     except PermissionError:
@@ -89,6 +123,10 @@ def check_file(ctx: ScanContext, path: Path, label: str, *, deep: bool, hash_it:
 
 
 def yara_scan(ctx: ScanContext, path: Path, label: str, sha: str) -> None:
+<<<<<<< HEAD
+=======
+    from core.models import Finding
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
     try:
         if path.stat().st_size > 150 * 1024 * 1024:
             return

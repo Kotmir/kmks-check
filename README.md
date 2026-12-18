@@ -45,6 +45,7 @@ python main.py
 Локально: `build.bat` → `dist\KotMirChecker.exe` (`build.bat admin` → `KotMirChecker-admin.exe`, запрашивает права администратора через обычный UAC-запрос — нужно для Prefetch и истории USB).
 Без своего ПК: залейте проект в GitHub → Actions → «Build Windows exe» → Run workflow → скачайте артефакт `KotMirChecker`.
 Версии `rarfile` требуют установленного `unrar`; `yara-python` и `py7zr` попадают в exe автоматически, если установлены при сборке.
+<<<<<<< HEAD
 
 ## Что нового (рефакторинг)
 
@@ -85,3 +86,5 @@ python main.py
 5. Каждая кнопка показывает тост. RU/EN переключается мгновенно.
 6. Discord: Настройки → «Отправить тестовое сообщение»; затем проверка → embed в канале; выключите галочку — ничего не уходит;
    с неверным URL — тост об ошибке и запись в `checker.log`.
+=======
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25

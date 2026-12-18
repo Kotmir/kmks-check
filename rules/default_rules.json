@@ -6,8 +6,12 @@
       "risk": "HIGH",
       "targets": [
         "filename",
+<<<<<<< HEAD
         "package",
         "text",
+=======
+        "entry",
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
         "name",
         "cmdline"
       ],
@@ -47,7 +51,13 @@
       "name": "Combat cheat modules",
       "risk": "HIGH",
       "targets": [
+<<<<<<< HEAD
         "filename"
+=======
+        "entry",
+        "filename",
+        "text"
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
       ],
       "mode": "regex",
       "patterns": [
@@ -71,6 +81,10 @@
       "name": "Movement cheat modules",
       "risk": "HIGH",
       "targets": [
+<<<<<<< HEAD
+=======
+        "entry",
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
         "filename"
       ],
       "mode": "regex",
@@ -92,6 +106,10 @@
       "name": "Visual cheats (ESP / X-Ray)",
       "risk": "MEDIUM",
       "targets": [
+<<<<<<< HEAD
+=======
+        "entry",
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
         "filename",
         "name"
       ],
@@ -116,8 +134,13 @@
       "risk": "LOW",
       "targets": [
         "filename",
+<<<<<<< HEAD
         "name",
         "package"
+=======
+        "entry",
+        "name"
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
       ],
       "mode": "regex",
       "patterns": [

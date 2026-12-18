@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # secrets / local config - never commit
 webhook.local.json
 webhook.json
@@ -10,3 +11,18 @@ dist2/
 __pycache__/
 *.pyc
 *.spec.bak
+=======
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+build/
+dist/
+*.spec
+*.exe
+*.log
+.idea/
+.vscode/
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25

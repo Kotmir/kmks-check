@@ -6,7 +6,11 @@ import sqlite3
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
+<<<<<<< HEAD
 from core.models import DownloadInfo, ExtInfo, max_risk
+=======
+from core.models import DownloadInfo, ExtInfo
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
 from core.utils import chrome_time_to_ts, cleanup_temp, copy_to_temp
 from .base import ScanContext
 from .paths import chromium_roots, firefox_profiles_dir
@@ -48,6 +52,7 @@ def _query(ctx: ScanContext, db: Path, sql: str, label: str) -> list[tuple]:
         cleanup_temp(tmp)
 
 
+<<<<<<< HEAD
 SUSPICIOUS_EXT = {".jar", ".exe", ".bat", ".cmd", ".ps1", ".vbs", ".dll", ".msi", ".scr", ".com", ".lnk", ".jse", ".wsf"}
 ARCHIVE_EXT = {".zip", ".rar", ".7z", ".mrpack"}
 
@@ -56,11 +61,17 @@ def _handle_download(ctx: ScanContext, browser: str, path: str, url: str, ts: fl
     name = Path(path.replace("\\", "/")).name
     ext = Path(name).suffix.lower()
     before = len(ctx.result.findings)
+=======
+def _handle_download(ctx: ScanContext, browser: str, path: str, url: str, ts: float) -> None:
+    ctx.add_download(DownloadInfo(browser, path, url, ts))
+    name = Path(path.replace("\\", "/")).name
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
     if path:
         ctx.add_event("created", path, ts, source=f"{browser} download")
     ctx.check("filename", name, kind="download", value=name, path=path, source=browser)
     ctx.check("url", url, kind="download", value=urlparse(url).netloc or url[:60], path=path, source=browser,
               whitelist_texts=(name,))
+<<<<<<< HEAD
     risk = ""
     for f in ctx.result.findings[before:]:
         if f.risk != "INFO":
@@ -68,6 +79,8 @@ def _handle_download(ctx: ScanContext, browser: str, path: str, url: str, ts: fl
     # executable-like extensions are always interesting; archives only when a signature/rule matched
     suspicious = bool(risk) or ext in SUSPICIOUS_EXT
     ctx.add_download(DownloadInfo(browser, path, url, ts, risk, suspicious))
+=======
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
 
 
 def scan_chromium(ctx: ScanContext) -> None:

@@ -4,8 +4,12 @@ from __future__ import annotations
 import time
 from typing import Callable
 
+<<<<<<< HEAD
 from core.models import (Account, AccountSource, DownloadInfo, Event, ExtInfo, Finding, ProcInfo, ScanResult,
                          SysCheck)
+=======
+from core.models import Account, DownloadInfo, Event, ExtInfo, Finding, ProcInfo, ScanResult, SysCheck
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
 from core.rules_engine import RuleSet
 
 
@@ -48,9 +52,12 @@ class ScanContext:
     def add_account(self, a: Account) -> None:
         self.result.accounts.append(a)
 
+<<<<<<< HEAD
     def add_account_source(self, launcher: str, path: str, status: str, count: int = 0) -> None:
         self.result.account_sources.append(AccountSource(launcher, str(path), status, count))
 
+=======
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
     def add_process(self, p: ProcInfo) -> None:
         self.result.processes.append(p)
 
@@ -73,6 +80,7 @@ class ScanContext:
         self.result.findings.append(f)
 
     # ---- rule helpers --------------------------------------------------
+<<<<<<< HEAD
     def emit(self, f: Finding, whitelist_texts: tuple[str, ...] = ()) -> bool:
         """Add a finding applying the whitelist policy. Returns True if it was added.
 
@@ -126,4 +134,29 @@ class ScanContext:
                         desc=rule.desc, sha256=sha256, source=source, count=len(samples),
                         samples=samples[:6], context=context)
             n += self.emit(f, whitelist_texts)
+=======
+    def check(self, target: str, text: str, *, kind: str, value: str, path: str,
+              sha256: str = "", source: str = "", whitelist_texts: tuple[str, ...] = (),
+              min_risk: str = "") -> int:
+        """Run all rules for (*target*, *text*); emit findings. Returns number emitted."""
+        n = 0
+        for rule, matched in self.rules.evaluate(target, text):
+            risk, desc = rule.risk, rule.desc
+            level = self.rules.whitelist_level(whitelist_texts or (value,), sha256)
+            if level:
+                # A trusted *name* is easy to fake (cheats get renamed to "sodium.jar"), so HIGH findings
+                # are only downgraded; only an exact trusted SHA-256 fully suppresses them.
+                if level == 2 or rule.risk != "HIGH":
+                    self.result.whitelisted += 1
+                    continue
+                risk = "MEDIUM"
+                desc = {k: v + (" (имя в белом списке — понижено с HIGH)" if k == "ru"
+                                else " (name is whitelisted — downgraded from HIGH)")
+                        for k, v in (rule.desc or {"ru": rule.name, "en": rule.name}).items()}
+            self.add_finding(Finding(
+                risk=risk, kind=kind, value=value, path=path, rule_id=rule.id,
+                rule_name=rule.name, matched=matched, target=target, desc=desc,
+                sha256=sha256, source=source))
+            n += 1
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
         return n

@@ -181,12 +181,21 @@
  "custom.btn.remove": "Remove selected",
  "custom.btn.import": "Import JSON…",
  "custom.btn.export": "Export JSON…",
+<<<<<<< HEAD
  "custom.import_ok": "Config imported: {n} detections, {w} whitelist entries.",
  "custom.import_fail": "Import failed: {err}",
  "custom.export_ok": "Config saved: {path}",
  "custom.applied": "Changes apply on the next scan; the verdict and counters are recalculated from its results.",
  "about.title": "About",
  "about.text": "A tool for checking a player's PC for Minecraft cheats: suspicious files and archives, activity history, accounts. It deletes nothing and bypasses no protection. The scan summary may be sent to the organizer's Discord log — this can be switched on or off in Settings.",
+=======
+ "custom.import_ok": "Config imported.",
+ "custom.import_fail": "Import failed: {err}",
+ "custom.export_ok": "Config saved: {path}",
+ "custom.applied": "Changes apply on the next scan.",
+ "about.title": "About",
+ "about.text": "A tool for checking a player's PC for Minecraft cheats: suspicious files and archives, activity history, accounts. Read-only: it deletes nothing, bypasses no protection and sends no data over the network.",
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
  "about.version": "Version {v}",
  "about.site": "Author's website",
  "dlg.export_title": "Export report",
@@ -218,6 +227,7 @@
  "report.col.value": "Value",
  "report.col.path": "Path",
  "report.col.why": "Explanation",
+<<<<<<< HEAD
  "report.col.hash": "SHA-256",
  "btn.settings": "Settings",
  "btn.site": "kotmir.tech",
@@ -380,4 +390,7 @@
  "report.by_file": "Findings by file",
  "report.context": "Kind",
  "progress.step": "Step {i} of {n}"
+=======
+ "report.col.hash": "SHA-256"
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
 }

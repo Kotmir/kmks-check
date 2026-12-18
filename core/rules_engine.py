@@ -17,7 +17,10 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
+<<<<<<< HEAD
 from . import custom_detects
+=======
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
 from .config import BUILTIN_RULES_DIR, user_rules_dir
 
 try:  # optional dependency
@@ -28,7 +31,11 @@ except Exception:  # ImportError or a broken native lib
     HAS_YARA = False
 
 VALID_RISKS = {"INFO", "LOW", "MEDIUM", "HIGH"}
+<<<<<<< HEAD
 VALID_TARGETS = {"filename", "path", "entry", "package", "text", "cmdline", "process", "url", "name", "sha256"}
+=======
+VALID_TARGETS = {"filename", "path", "entry", "text", "cmdline", "process", "url", "name", "sha256"}
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
 
 
 @dataclass
@@ -144,9 +151,14 @@ class RuleSet:
         user, e2 = load_json_rules(user_rules_dir(), "user")
         self.errors += e1 + e2
         self.rules = builtin + user
+<<<<<<< HEAD
         for c in custom_detects.normalize_all(custom):
             d = custom_detects.to_rule_dict(c)
             r = _rule_from_dict(d, "custom", "settings") if d else None
+=======
+        for i, c in enumerate(custom):
+            r = self._custom_to_rule(i, c)
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
             if r:
                 self.rules.append(r)
         for r in self.rules:
@@ -154,6 +166,36 @@ class RuleSet:
                 r.enabled = False
         self._load_yara()
 
+<<<<<<< HEAD
+=======
+    @staticmethod
+    def _custom_to_rule(i: int, c: dict) -> Rule | None:
+        pattern = str(c.get("pattern", "")).strip()
+        if not pattern:
+            return None
+        kind = c.get("kind", "keyword")
+        targets_map = {
+            "keyword": ["filename", "entry", "cmdline", "process", "name"],
+            "path": ["path"],
+            "extension": ["filename"],
+            "mod": ["filename", "entry", "name"],
+            "process": ["process", "cmdline"],
+        }
+        mode = "endswith" if kind == "extension" else "substr"
+        if kind == "extension" and not pattern.startswith("."):
+            pattern = "." + pattern
+        risk = str(c.get("risk", "MEDIUM")).upper()
+        r = Rule(
+            id=f"custom-{i}", name=f"Custom: {pattern}", risk=risk if risk in VALID_RISKS else "MEDIUM",
+            targets=targets_map.get(kind, ["filename"]), mode=mode, patterns=[pattern],
+            desc={"ru": f"Пользовательский детект ({kind}): «{pattern}»",
+                  "en": f"Custom detection ({kind}): \"{pattern}\""},
+            source="custom",
+        )
+        r.compile()
+        return r
+
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
     def _load_yara(self) -> None:
         self.yara_files = []
         for d in (BUILTIN_RULES_DIR / "yara", user_rules_dir()):

@@ -8,7 +8,11 @@ from scanners import accounts, archives, browsers, events, minecraft, processes
 from scanners.base import ScanCancelled, ScanContext
 from .config import Settings
 from .history import add_entry
+<<<<<<< HEAD
 from .models import RISK_ORDER, ScanResult, max_risk
+=======
+from .models import ScanResult
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
 from .rules_engine import RuleSet
 
 # (key, module, profiles it runs in)
@@ -29,6 +33,7 @@ def build_ruleset(settings: Settings) -> RuleSet:
                    whitelist=settings.get("whitelist", []))
 
 
+<<<<<<< HEAD
 def _link_downloads(res: ScanResult) -> None:
     """A downloaded archive/jar that produced a finding later in the scan becomes 'suspicious' too."""
     by_path: dict[str, str] = {}
@@ -42,16 +47,21 @@ def _link_downloads(res: ScanResult) -> None:
             d.risk = max_risk(d.risk, r)
 
 
+=======
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
 class ScanEngine:
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
         self._cancel = False
 
+<<<<<<< HEAD
     def _target(self, profile: str) -> str:
         if profile == "custom":
             return str(self.settings.get("custom_dir", "")) or profile
         return profile
 
+=======
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
     def cancel(self) -> None:
         self._cancel = True
 
@@ -68,7 +78,11 @@ class ScanEngine:
             progress(int(state["i"] / total * 100), text)
 
         ctx = ScanContext(ruleset, profile=profile, recent_days=int(self.settings.get("recent_days", 14)),
+<<<<<<< HEAD
                           custom_dir=self.settings.get("custom_dir", "") if profile == "custom" else "",
+=======
+                          custom_dir=self.settings.get("custom_dir", "") if profile in ("custom", "full", "quick") else "",
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
                           progress=_p, is_cancelled=lambda: self._cancel)
         ctx.result.started = time.time()
         for e in ruleset.errors:
@@ -89,10 +103,14 @@ class ScanEngine:
         except ScanCancelled:
             ctx.error("Scan cancelled by user")
         ctx.result.finished = time.time()
+<<<<<<< HEAD
         ctx.result.cancelled = self._cancel
         ctx.result.target = self._target(profile)
         _link_downloads(ctx.result)
         ctx.result.findings.sort(key=lambda f: (-RISK_ORDER[f.risk], f.kind, f.value.lower()))
+=======
+        ctx.result.findings.sort(key=lambda f: -["INFO", "LOW", "MEDIUM", "HIGH"].index(f.risk))
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
         progress(100, "done")
         if save_history and not self._cancel:
             add_entry(ctx.result)

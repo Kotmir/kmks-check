@@ -4,6 +4,7 @@ from __future__ import annotations
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QGraphicsDropShadowEffect, QWidget
 
+<<<<<<< HEAD
 BG = "#070B08"
 BG2 = "#0D140F"
 CARD = "#121B15"
@@ -11,13 +12,25 @@ BORDER = "#2b5a2f"
 LIME = "#39FF14"
 LIME2 = "#A3FF12"
 GREEN = "#22C55E"
+=======
+BG = "#090D0A"
+BG2 = "#0F1611"
+CARD = "#141E17"
+BORDER = "#2b5a2f"
+LIME = "#39FF14"
+LIME2 = "#A3FF12"
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
 TEXT = "#D7F5CF"
 MUTED = "#7fae78"
 MONO = "'JetBrains Mono','Cascadia Mono','Consolas','DejaVu Sans Mono',monospace"
 
 RISK_COLORS = {"HIGH": "#FF4D4D", "MEDIUM": "#FF9F0A", "LOW": "#FFD60A", "INFO": "#4fae5e"}
 VERDICT_COLORS = {"idle": MUTED, "clean": LIME, "warning": "#FFD60A", "detected": "#FF4D4D"}
+<<<<<<< HEAD
 STATUS_COLORS = {"ok": GREEN, "warn": "#FF9F0A", "info": "#4fae5e", "na": MUTED}
+=======
+STATUS_COLORS = {"ok": LIME, "warn": "#FF9F0A", "info": "#4fae5e", "na": MUTED}
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
 ACTION_COLORS = {"created": LIME, "executed": "#FFD60A", "moved": "#5ec8ff", "deleted": "#FF4D4D", "plugged": "#d58cff"}
 
 
@@ -81,10 +94,13 @@ QTableCornerButton::section {{ background: {BG2}; border: none; }}
 QProgressBar {{ background: {CARD}; border: 1px solid {BORDER}; border-radius: 7px; height: 14px; text-align: center; color: {TEXT}; }}
 QProgressBar::chunk {{ background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 {LIME2}, stop:1 {LIME}); border-radius: 6px; }}
 
+<<<<<<< HEAD
 QSpinBox {{ background: {CARD}; border: 1px solid {BORDER}; border-radius: 8px; padding: 5px 8px; }}
 QSpinBox:focus {{ border-color: {LIME}; }}
 QMessageBox {{ background: {BG2}; }}
 QCheckBox {{ spacing: 8px; }}
+=======
+>>>>>>> b13f1acc7e6ef3c1f7451eaef17957d8c1cbdd25
 QCheckBox::indicator {{ width: 16px; height: 16px; border: 1px solid {BORDER}; border-radius: 4px; background: {CARD}; }}
 QCheckBox::indicator:checked {{ background: {LIME}; border-color: {LIME}; }}
 
