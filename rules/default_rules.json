@@ -1,0 +1,314 @@
+{
+  "rules": [
+    {
+      "id": "cheat-client-names",
+      "name": "Known cheat client names",
+      "risk": "HIGH",
+      "targets": [
+        "filename",
+        "package",
+        "text",
+        "name",
+        "cmdline"
+      ],
+      "mode": "regex",
+      "patterns": [
+        "meteordevelopment|meteor[-_ ]?client",
+        "wurst[-_ ]?client|net\\.wurstclient",
+        "liquid[-_ ]?bounce",
+        "rusher[-_ ]?hack",
+        "thunder[-_ ]?hack",
+        "bleach[-_ ]?hack",
+        "aristois",
+        "future[-_ ]?client",
+        "impact[-_ ]?client",
+        "sal[-_ ]?hack",
+        "(?<![a-z])vape[-_ ]?(v\\d|lite|client)?(?![a-z])",
+        "doomsday",
+        "3arthh4ck",
+        "konas",
+        "novoline",
+        "astolfo",
+        "(?<![a-z])tenacity(?![a-z])",
+        "inertia[-_ ]?client",
+        "ghost[-_ ]?client",
+        "huzuni",
+        "nodus[-_ ]?client",
+        "coffee[-_ ]?client"
+      ],
+      "desc": {
+        "ru": "Имя совпало с известным чит-клиентом.",
+        "en": "Name matches a known cheat client."
+      },
+      "enabled": true
+    },
+    {
+      "id": "combat-modules",
+      "name": "Combat cheat modules",
+      "risk": "HIGH",
+      "targets": [
+        "filename"
+      ],
+      "mode": "regex",
+      "patterns": [
+        "kill[-_ ]?aura",
+        "trigger[-_ ]?bot",
+        "aim[-_ ]?(assist|bot)",
+        "auto[-_ ]?clicker",
+        "reach[-_ ]?(hack|module)",
+        "crystal[-_ ]?aura|auto[-_ ]?crystal",
+        "anti[-_ ]?knockback|velocity[-_ ]?(hack|module)",
+        "hit[-_ ]?box(es)?[-_ ]?(expand|module)"
+      ],
+      "desc": {
+        "ru": "Найден модуль боевого чита (названия классов/ресурсов).",
+        "en": "Combat cheat module found (class/resource names)."
+      },
+      "enabled": true
+    },
+    {
+      "id": "movement-modules",
+      "name": "Movement cheat modules",
+      "risk": "HIGH",
+      "targets": [
+        "filename"
+      ],
+      "mode": "regex",
+      "patterns": [
+        "(?<![a-z])scaffold(?![a-z])",
+        "no[-_ ]?fall",
+        "fly[-_ ]?hack|(?<![a-z])flight[-_ ]?module",
+        "speed[-_ ]?hack",
+        "bhop|bunny[-_ ]?hop"
+      ],
+      "desc": {
+        "ru": "Найден модуль чита на передвижение.",
+        "en": "Movement cheat module found."
+      },
+      "enabled": true
+    },
+    {
+      "id": "visual-cheats",
+      "name": "Visual cheats (ESP / X-Ray)",
+      "risk": "MEDIUM",
+      "targets": [
+        "filename",
+        "name"
+      ],
+      "mode": "regex",
+      "patterns": [
+        "(?<![a-z])x[-_ ]?ray(?![a-z])",
+        "(?<![a-z])freecam(?![a-z])",
+        "(?<![a-z])esp[-_ ]?(module|hack)",
+        "wall[-_ ]?hack",
+        "tracers?[-_ ]?module",
+        "full[-_ ]?bright"
+      ],
+      "desc": {
+        "ru": "Визуальный чит или мод, часто используемый для читерства (может быть легальным ресурспаком/модом).",
+        "en": "Visual cheat or mod often used for cheating (may be a legitimate pack/mod)."
+      },
+      "enabled": true
+    },
+    {
+      "id": "baritone",
+      "name": "Baritone / pathfinding bots",
+      "risk": "LOW",
+      "targets": [
+        "filename",
+        "name",
+        "package"
+      ],
+      "mode": "regex",
+      "patterns": [
+        "baritone"
+      ],
+      "desc": {
+        "ru": "Бот-навигация Baritone — на многих серверах запрещён.",
+        "en": "Baritone pathfinding bot — banned on many servers."
+      },
+      "enabled": true
+    },
+    {
+      "id": "jvm-javaagent",
+      "name": "JVM -javaagent",
+      "risk": "MEDIUM",
+      "targets": [
+        "cmdline"
+      ],
+      "mode": "regex",
+      "patterns": [
+        "-javaagent[:=]\\S+"
+      ],
+      "desc": {
+        "ru": "Java-агент может внедрять код в клиент. Проверьте путь к агенту.",
+        "en": "A Java agent can inject code into the client. Check the agent path."
+      },
+      "enabled": true
+    },
+    {
+      "id": "jvm-bootclasspath",
+      "name": "JVM bootclasspath override",
+      "risk": "MEDIUM",
+      "targets": [
+        "cmdline"
+      ],
+      "mode": "regex",
+      "patterns": [
+        "-Xbootclasspath\\S*",
+        "-Xshare:off.*-javaagent"
+      ],
+      "desc": {
+        "ru": "Подмена bootclasspath используется для загрузки сторонних классов.",
+        "en": "Bootclasspath override is used to load third-party classes."
+      },
+      "enabled": true
+    },
+    {
+      "id": "jvm-native-agent",
+      "name": "JVM native agent",
+      "risk": "LOW",
+      "targets": [
+        "cmdline"
+      ],
+      "mode": "regex",
+      "patterns": [
+        "-agentpath:\\S+",
+        "-agentlib:(?!jdwp)\\S+"
+      ],
+      "desc": {
+        "ru": "Нативный агент JVM.",
+        "en": "Native JVM agent."
+      },
+      "enabled": true
+    },
+    {
+      "id": "jvm-env-options",
+      "name": "Injected JAVA options",
+      "risk": "MEDIUM",
+      "targets": [
+        "cmdline"
+      ],
+      "mode": "regex",
+      "patterns": [
+        "JAVA_TOOL_OPTIONS=.*-javaagent",
+        "_JAVA_OPTIONS=.*-javaagent"
+      ],
+      "desc": {
+        "ru": "Переменная окружения подмешивает javaagent во все Java-процессы.",
+        "en": "Environment variable injects a javaagent into every Java process."
+      },
+      "enabled": true
+    },
+    {
+      "id": "injector-tools",
+      "name": "Injectors / debuggers",
+      "risk": "MEDIUM",
+      "targets": [
+        "process",
+        "filename"
+      ],
+      "mode": "regex",
+      "patterns": [
+        "process[-_ ]?hacker",
+        "cheat[-_ ]?engine",
+        "extreme[-_ ]?injector",
+        "x64dbg|x32dbg",
+        "(?<![a-z])injector(?![a-z])",
+        "system[-_ ]?informer",
+        "dll[-_ ]?inject"
+      ],
+      "desc": {
+        "ru": "Инструмент инжекта/отладки. Может быть использован для внедрения читов.",
+        "en": "Injection/debug tool. May be used to inject cheats."
+      },
+      "enabled": true
+    },
+    {
+      "id": "remote-access",
+      "name": "Remote access tools",
+      "risk": "INFO",
+      "targets": [
+        "process",
+        "filename"
+      ],
+      "mode": "regex",
+      "patterns": [
+        "anydesk",
+        "teamviewer",
+        "rustdesk",
+        "ammyy",
+        "parsec(d)?\\b"
+      ],
+      "desc": {
+        "ru": "Программа удалённого доступа (для справки).",
+        "en": "Remote access software (informational)."
+      },
+      "enabled": true
+    },
+    {
+      "id": "spoofers-loaders",
+      "name": "Spoofers / suspicious loaders",
+      "risk": "MEDIUM",
+      "targets": [
+        "filename",
+        "path"
+      ],
+      "mode": "regex",
+      "patterns": [
+        "hwid[-_ ]?spoof\\w*",
+        "spoofer",
+        "(?<![a-z])cheat(s)?[-_ ]?(loader|menu|client|pack)?(?![a-z])",
+        "(?<![a-z])hack(ed)?[-_ ]?client",
+        "unban[-_ ]?tool",
+        "crack(ed)?[-_ ]?loader"
+      ],
+      "desc": {
+        "ru": "Имя файла указывает на чит/лоадер/спуфер.",
+        "en": "File name suggests a cheat / loader / spoofer."
+      },
+      "enabled": true
+    },
+    {
+      "id": "cheat-sites",
+      "name": "Downloads from cheat sites",
+      "risk": "MEDIUM",
+      "targets": [
+        "url"
+      ],
+      "mode": "regex",
+      "patterns": [
+        "vape\\.gg",
+        "intent\\.store",
+        "rise\\.today|riseclient",
+        "rusherhack\\.org",
+        "liquidbounce\\.net",
+        "meteorclient\\.com",
+        "wurstclient\\.net",
+        "thunderhack",
+        "astolfo\\.lgbt",
+        "cheat[-_]?(menu|loader|download)"
+      ],
+      "desc": {
+        "ru": "Загрузка с сайта, связанного с читами.",
+        "en": "Download from a cheat-related site."
+      },
+      "enabled": true
+    },
+    {
+      "id": "known-hashes",
+      "name": "Known bad SHA-256 (user list)",
+      "risk": "HIGH",
+      "targets": [
+        "sha256"
+      ],
+      "mode": "sha256",
+      "patterns": [],
+      "desc": {
+        "ru": "Совпал SHA-256 из вашего списка известных читов (добавляйте хеши в rules/*.json).",
+        "en": "SHA-256 matched your known-cheat list (add hashes in rules/*.json)."
+      },
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+# secrets / local config - never commit
+webhook.local.json
+webhook.json
+settings.json
+# build output
+.venv/
+build/
+dist/
+dist2/
+__pycache__/
+*.pyc
+*.spec.bak
